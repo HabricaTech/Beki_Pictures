@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+:root {
+  --bg-ivory: #f7f4ef;
+  --bg-espresso: #211c19;
+  --bg-beige: #e8dfd3;
+  --accent-bronze: #a47c55;
+  --accent-bronze-dark: #8c6743;
+  --text-charcoal: #292929;
+  --text-warm-grey: #77716b;
+  --text-white: #ffffff;
+  --border-subtle: rgba(41, 41, 41, 0.12);
+  --border-light: rgba(255, 255, 255, 0.14);
+}
+
+@theme inline {
+  --color-ivory: var(--bg-ivory);
+  --color-espresso: var(--bg-espresso);
+  --color-beige: var(--bg-beige);
+  --color-bronze: var(--accent-bronze);
+  --color-bronze-dark: var(--accent-bronze-dark);
+  --color-charcoal: var(--text-charcoal);
+  --color-warm-grey: var(--text-warm-grey);
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--bg-ivory);
+  color: var(--text-charcoal);
+  font-family: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: #a47c55;
+  color: #ffffff;
+}
+
+/* Subtle editorial scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f7f4ef;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c9bfb2;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a47c55;
+}
