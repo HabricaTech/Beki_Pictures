@@ -1,19 +1,29 @@
 "use client";
 
 import { useState } from "react";
+import { Check, MessageCircle } from "lucide-react";
 import { SERVICES } from "@/data/services";
 import { SITE_CONFIG } from "@/data/site";
 import { Button } from "@/components/shared/Button";
-import { getWhatsAppUrl } from "@/lib/utils";
+import { cn, getWhatsAppUrl } from "@/lib/utils";
 
 interface ContactFormProps {
   initialService?: string;
 }
 
+const SESSION_LOCATIONS = [
+  "Beki Pictures Studio (German City Mall)",
+  "On-Location in Adama",
+  "To Be Discussed",
+] as const;
+
 export function ContactForm({ initialService = "" }: ContactFormProps) {
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
   const [service, setService] = useState(initialService);
+  const [sessionLocation, setSessionLocation] = useState<string>(
+    SESSION_LOCATIONS[0]
+  );
   const [eventDate, setEventDate] = useState("");
   const [message, setMessage] = useState("");
   const [website, setWebsite] = useState(""); // Honeypot
@@ -22,6 +32,11 @@ export function ContactForm({ initialService = "" }: ContactFormProps) {
     "idle" | "submitting" | "success" | "error"
   >("idle");
   const [feedback, setFeedback] = useState("");
+
+  const serviceOptions = [
+    ...SERVICES.map((item) => item.title),
+    "Custom Photography & Videography",
+  ];
 
   const validate = (): string | null => {
     if (fullName.trim().length < 2) {
@@ -51,6 +66,8 @@ export function ContactForm({ initialService = "" }: ContactFormProps) {
     setStatus("submitting");
     setFeedback("");
 
+    const compiledMessage = `Preferred Setting: ${sessionLocation}\n\n${message.trim()}`;
+
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
@@ -60,7 +77,7 @@ export function ContactForm({ initialService = "" }: ContactFormProps) {
           phone,
           service,
           eventDate,
-          message,
+          message: compiledMessage,
           website,
         }),
       });
@@ -100,11 +117,19 @@ export function ContactForm({ initialService = "" }: ContactFormProps) {
 
   const whatsappDirect = getWhatsAppUrl(
     SITE_CONFIG.phone,
-    `Hello Beki Pictures, my name is ${fullName || "[Your Name]"}. I would like to inquire about ${service || "a photography/videography session"}${eventDate ? ` on ${eventDate}` : ""}.`
+    [
+      `Hello Beki Pictures, my name is ${fullName.trim() || "[Your Name]"}.`,
+      `I would like to inquire about: ${service || "a photography / videography session"}.`,
+      `Setting: ${sessionLocation}.`,
+      eventDate ? `Preferred Date: ${eventDate}.` : null,
+      message.trim() ? `Details: ${message.trim()}` : null,
+    ]
+      .filter(Boolean)
+      .join(" ")
   );
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-6">
+    <form onSubmit={handleSubmit} noValidate className="space-y-7">
       {/* Honeypot for spam bots */}
       <div className="hidden" aria-hidden="true">
         <label htmlFor="website">Website</label>
@@ -119,13 +144,71 @@ export function ContactForm({ initialService = "" }: ContactFormProps) {
         />
       </div>
 
+      {/* Step 1: Service Selection Pills */}
+      <div>
+        <div className="flex items-baseline justify-between mb-3">
+          <label
+            htmlFor="service"
+            className="block font-sans text-[11px] uppercase tracking-[0.2em] text-[#77716B]"
+          >
+            01 · Service Required *
+          </label>
+          {service && (
+            <span className="font-sans text-[11px] text-[#A47C55]">
+              Selected
+            </span>
+          )}
+        </div>
+
+        <div className="flex flex-wrap gap-2 mb-3">
+          {serviceOptions.map((option) => {
+            const isSelected = service === option;
+            return (
+              <button
+                key={option}
+                type="button"
+                onClick={() => setService(option)}
+                className={cn(
+                  "inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-sans border transition-colors duration-200",
+                  isSelected
+                    ? "bg-[#211C19] text-[#F7F4EF] border-[#211C19]"
+                    : "bg-white/75 text-[#292929] border-[#292929]/15 hover:border-[#A47C55] hover:text-[#A47C55]"
+                )}
+              >
+                {isSelected && <Check className="w-3 h-3 text-[#A47C55]" />}
+                <span>{option}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Accessible select kept in sync for keyboard/screen-reader users */}
+        <select
+          id="service"
+          name="service"
+          required
+          value={service}
+          onChange={(e) => setService(e.target.value)}
+          className="sr-only"
+          aria-label="Service Required"
+        >
+          <option value="">Select a service</option>
+          {serviceOptions.map((option) => (
+            <option key={option} value={option}>
+              {option}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      {/* Step 2: Personal Details */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <div>
           <label
             htmlFor="fullName"
             className="block font-sans text-[11px] uppercase tracking-[0.2em] text-[#77716B] mb-2"
           >
-            Full Name *
+            02 · Full Name *
           </label>
           <input
             id="fullName"
@@ -135,7 +218,7 @@ export function ContactForm({ initialService = "" }: ContactFormProps) {
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
             placeholder="Your full name"
-            className="w-full bg-white/70 border border-[#292929]/20 px-4 py-3.5 font-sans text-sm text-[#292929] placeholder:text-[#77716B]/60 focus:outline-none focus:border-[#A47C55] transition-colors"
+            className="w-full bg-white/80 border border-[#292929]/20 px-4 py-3.5 font-sans text-sm text-[#292929] placeholder:text-[#77716B]/60 focus:outline-none focus:border-[#A47C55] transition-colors"
           />
         </div>
 
@@ -144,7 +227,7 @@ export function ContactForm({ initialService = "" }: ContactFormProps) {
             htmlFor="phone"
             className="block font-sans text-[11px] uppercase tracking-[0.2em] text-[#77716B] mb-2"
           >
-            Phone Number *
+            03 · Phone Number *
           </label>
           <input
             id="phone"
@@ -154,36 +237,32 @@ export function ContactForm({ initialService = "" }: ContactFormProps) {
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="+251 ..."
-            className="w-full bg-white/70 border border-[#292929]/20 px-4 py-3.5 font-sans text-sm text-[#292929] placeholder:text-[#77716B]/60 focus:outline-none focus:border-[#A47C55] transition-colors"
+            className="w-full bg-white/80 border border-[#292929]/20 px-4 py-3.5 font-sans text-sm text-[#292929] placeholder:text-[#77716B]/60 focus:outline-none focus:border-[#A47C55] transition-colors"
           />
         </div>
       </div>
 
+      {/* Step 3: Session Setting & Preferred Date */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <div>
           <label
-            htmlFor="service"
+            htmlFor="sessionLocation"
             className="block font-sans text-[11px] uppercase tracking-[0.2em] text-[#77716B] mb-2"
           >
-            Service Required *
+            04 · Preferred Setting
           </label>
           <select
-            id="service"
-            name="service"
-            required
-            value={service}
-            onChange={(e) => setService(e.target.value)}
-            className="w-full bg-white/70 border border-[#292929]/20 px-4 py-3.5 font-sans text-sm text-[#292929] focus:outline-none focus:border-[#A47C55] transition-colors"
+            id="sessionLocation"
+            name="sessionLocation"
+            value={sessionLocation}
+            onChange={(e) => setSessionLocation(e.target.value)}
+            className="w-full bg-white/80 border border-[#292929]/20 px-4 py-3.5 font-sans text-sm text-[#292929] focus:outline-none focus:border-[#A47C55] transition-colors"
           >
-            <option value="">Select a service</option>
-            {SERVICES.map((item) => (
-              <option key={item.id} value={item.title}>
-                {item.title}
+            {SESSION_LOCATIONS.map((loc) => (
+              <option key={loc} value={loc}>
+                {loc}
               </option>
             ))}
-            <option value="Custom Photography & Videography Package">
-              Custom Photography &amp; Videography
-            </option>
           </select>
         </div>
 
@@ -192,7 +271,7 @@ export function ContactForm({ initialService = "" }: ContactFormProps) {
             htmlFor="eventDate"
             className="block font-sans text-[11px] uppercase tracking-[0.2em] text-[#77716B] mb-2"
           >
-            Event / Session Date
+            05 · Event / Session Date
           </label>
           <input
             id="eventDate"
@@ -200,43 +279,45 @@ export function ContactForm({ initialService = "" }: ContactFormProps) {
             type="date"
             value={eventDate}
             onChange={(e) => setEventDate(e.target.value)}
-            className="w-full bg-white/70 border border-[#292929]/20 px-4 py-3.5 font-sans text-sm text-[#292929] focus:outline-none focus:border-[#A47C55] transition-colors"
+            className="w-full bg-white/80 border border-[#292929]/20 px-4 py-3.5 font-sans text-sm text-[#292929] focus:outline-none focus:border-[#A47C55] transition-colors"
           />
         </div>
       </div>
 
+      {/* Step 4: Message */}
       <div>
         <label
           htmlFor="message"
           className="block font-sans text-[11px] uppercase tracking-[0.2em] text-[#77716B] mb-2"
         >
-          Message *
+          06 · Tell Us About Your Moment *
         </label>
         <textarea
           id="message"
           name="message"
-          rows={5}
+          rows={4}
           required
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder="Tell us about your occasion, preferred location in Adama, or any questions you have..."
-          className="w-full bg-white/70 border border-[#292929]/20 px-4 py-3.5 font-sans text-sm text-[#292929] placeholder:text-[#77716B]/60 focus:outline-none focus:border-[#A47C55] transition-colors resize-y"
+          placeholder="Share the occasion, preferred timing, number of people, or any questions you have..."
+          className="w-full bg-white/80 border border-[#292929]/20 px-4 py-3.5 font-sans text-sm text-[#292929] placeholder:text-[#77716B]/60 focus:outline-none focus:border-[#A47C55] transition-colors resize-y"
         />
       </div>
 
       {status === "error" && (
         <div
           role="alert"
-          className="p-4 bg-[#211C19] text-[#F7F4EF] border-l-2 border-[#A47C55] font-sans text-sm space-y-2"
+          className="p-5 bg-[#211C19] text-[#F7F4EF] border-l-2 border-[#A47C55] font-sans text-sm space-y-2.5"
         >
           <p>{feedback}</p>
           <a
             href={whatsappDirect}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block text-xs uppercase tracking-[0.16em] text-[#A47C55] underline underline-offset-4"
+            className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#A47C55] underline underline-offset-4 hover:text-white transition-colors"
           >
-            Send this inquiry via WhatsApp instead &rarr;
+            <MessageCircle className="w-3.5 h-3.5" />
+            <span>Send this exact inquiry via WhatsApp &rarr;</span>
           </a>
         </div>
       )}
@@ -244,13 +325,13 @@ export function ContactForm({ initialService = "" }: ContactFormProps) {
       {status === "success" && (
         <div
           role="status"
-          className="p-4 bg-[#E8DFD3] text-[#211C19] border-l-2 border-[#A47C55] font-sans text-sm"
+          className="p-5 bg-[#E8DFD3] text-[#211C19] border-l-2 border-[#A47C55] font-sans text-sm"
         >
           {feedback}
         </div>
       )}
 
-      <div className="pt-2 flex flex-wrap items-center gap-4">
+      <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
         <Button
           type="submit"
           variant="dark"
@@ -260,9 +341,15 @@ export function ContactForm({ initialService = "" }: ContactFormProps) {
           {status === "submitting" ? "SENDING INQUIRY..." : "SEND INQUIRY"}
         </Button>
 
-        <Button href={whatsappDirect} external variant="outline" size="lg">
-          WHATSAPP BOOKING
-        </Button>
+        <a
+          href={whatsappDirect}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center gap-2.5 px-7 py-4 bg-[#A47C55] text-white font-sans text-xs font-medium uppercase tracking-[0.18em] hover:bg-[#8C6743] transition-colors"
+        >
+          <MessageCircle className="w-4 h-4" />
+          <span>Book via WhatsApp</span>
+        </a>
       </div>
     </form>
   );

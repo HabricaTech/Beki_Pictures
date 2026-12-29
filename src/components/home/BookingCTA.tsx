@@ -1,20 +1,35 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { MessageCircle, Phone } from "lucide-react";
+import { MapPin, MessageCircle, Phone } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site";
 import { Button } from "@/components/shared/Button";
 import { formatPhoneHref, getWhatsAppUrl } from "@/lib/utils";
 
-export function BookingCTA() {
+interface BookingCTAProps {
+  heading?: string;
+  description?: string;
+  serviceName?: string;
+  whatsappMessage?: string;
+}
+
+export function BookingCTA({
+  heading,
+  description,
+  serviceName,
+  whatsappMessage,
+}: BookingCTAProps) {
   const { bookingCta } = SITE_CONFIG;
   const whatsappUrl = getWhatsAppUrl(
     SITE_CONFIG.phone,
-    SITE_CONFIG.defaultWhatsAppMessage
+    whatsappMessage ?? SITE_CONFIG.defaultWhatsAppMessage
   );
+  const contactHref = serviceName
+    ? `/contact?service=${encodeURIComponent(serviceName)}`
+    : "/contact";
 
   return (
-    <section className="bg-[#F7F4EF] py-24 sm:py-32">
+    <section className="bg-[#F7F4EF] py-24 sm:py-32 border-t border-[#292929]/10">
       <div className="mx-auto max-w-4xl px-6 lg:px-10 text-center">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -27,14 +42,14 @@ export function BookingCTA() {
             RESERVE YOUR DATE
           </p>
           <h2 className="font-serif font-light text-4xl sm:text-5xl lg:text-6xl text-[#211C19] leading-[1.08]">
-            {bookingCta.heading}
+            {heading ?? bookingCta.heading}
           </h2>
           <p className="font-sans text-base text-[#77716B] max-w-xl mx-auto leading-relaxed">
-            {bookingCta.description}
+            {description ?? bookingCta.description}
           </p>
 
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button href="/contact" variant="primary" size="lg">
+            <Button href={contactHref} variant="dark" size="lg">
               {bookingCta.primaryLabel}
             </Button>
 
@@ -42,21 +57,26 @@ export function BookingCTA() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2.5 px-7 py-4 border border-[#292929]/25 font-sans text-xs font-medium uppercase tracking-[0.18em] text-[#211C19] hover:border-[#A47C55] hover:text-[#A47C55] transition-colors"
+              className="inline-flex items-center justify-center gap-2.5 px-7 py-4 bg-[#A47C55] text-white font-sans text-xs font-medium uppercase tracking-[0.18em] hover:bg-[#8C6743] transition-colors"
             >
               <MessageCircle className="w-4 h-4" />
               <span>WhatsApp Booking</span>
             </a>
           </div>
 
-          <div className="pt-4">
+          <div className="pt-6 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 text-xs text-[#77716B] font-sans">
             <a
               href={formatPhoneHref(SITE_CONFIG.phone)}
-              className="inline-flex items-center gap-2 font-sans text-sm text-[#77716B] hover:text-[#211C19] transition-colors"
+              className="inline-flex items-center gap-2 hover:text-[#211C19] transition-colors"
             >
               <Phone className="w-3.5 h-3.5 text-[#A47C55]" />
               <span>{SITE_CONFIG.phone}</span>
             </a>
+            <span className="hidden sm:inline text-[#292929]/20">|</span>
+            <span className="inline-flex items-center gap-2">
+              <MapPin className="w-3.5 h-3.5 text-[#A47C55]" />
+              <span>German City Mall, 3rd Floor, Office 348, Adama</span>
+            </span>
           </div>
         </motion.div>
       </div>
