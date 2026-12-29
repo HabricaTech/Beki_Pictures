@@ -7,6 +7,35 @@ export type PortfolioCategory =
   | "Celebrations"
   | "Cultural Events";
 
+export type PortfolioCollectionSlug =
+  | "weddings"
+  | "graduations"
+  | "events"
+  | "portraits"
+  | "cultural"
+  | "films";
+
+export interface PortfolioCollection {
+  slug: PortfolioCollectionSlug;
+  number: string;
+  title: string;
+  shortDescription: string;
+  introDescription: string;
+  coverImage: string;
+  coverAlt: string;
+  isPlaceholder: boolean;
+  /** PortfolioItem categories included in this collection (for photo collections) */
+  categories: Array<Exclude<PortfolioCategory, "All">>;
+  /** True for the Films & Videography collection */
+  isFilmCollection?: boolean;
+  /** Service title prefilled on /contact?service=... */
+  bookingService: string;
+  /** Prefilled WhatsApp inquiry message */
+  whatsappMessage: string;
+  seoTitle: string;
+  seoDescription: string;
+}
+
 export interface ServiceItem {
   id: string;
   number: string;

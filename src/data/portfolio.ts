@@ -1,4 +1,9 @@
-import type { PortfolioCategory, PortfolioItem } from "@/types";
+import type {
+  PortfolioCategory,
+  PortfolioCollection,
+  PortfolioCollectionSlug,
+  PortfolioItem,
+} from "@/types";
 
 export const PORTFOLIO_CATEGORIES: PortfolioCategory[] = [
   "All",
@@ -124,3 +129,154 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] =
   OFFICIAL_PORTFOLIO_ITEMS.length > 0
     ? OFFICIAL_PORTFOLIO_ITEMS
     : LAYOUT_PLACEHOLDER_ITEMS;
+
+/**
+ * Six dedicated editorial portfolio collections displayed on /portfolio
+ * and routed to /portfolio/[slug].
+ */
+export const PORTFOLIO_COLLECTIONS: PortfolioCollection[] = [
+  {
+    slug: "weddings",
+    number: "01",
+    title: "Wedding Photography",
+    shortDescription:
+      "Intimate vows, candid joy, and timeless couple portraits preserved with editorial grace.",
+    introDescription:
+      "From quiet morning preparations to the celebration at dusk, our wedding photography focuses on genuine emotion, human connection, and the details you will want to remember for decades.",
+    coverImage: "/placeholders/service-wedding.jpg",
+    coverAlt: "Layout placeholder cover for Wedding Photography collection",
+    isPlaceholder: true,
+    categories: ["Weddings"],
+    bookingService: "Wedding & Engagement",
+    whatsappMessage:
+      "Hello Beki Pictures, I would like to inquire about Wedding Photography.",
+    seoTitle: "Wedding Photography",
+    seoDescription:
+      "Explore Wedding & Engagement photography by Beki Pictures in Adama, Ethiopia. Timeless wedding storytelling and couple portraits.",
+  },
+  {
+    slug: "graduations",
+    number: "02",
+    title: "Graduation Photography",
+    shortDescription:
+      "Dignified individual and group portraits honoring years of dedication and achievement.",
+    introDescription:
+      "Graduation is one of life's proudest milestones. We craft confident, celebratory portraits for graduates, families, and friend groups in Adama.",
+    coverImage: "/placeholders/service-graduation.jpg",
+    coverAlt: "Layout placeholder cover for Graduation Photography collection",
+    isPlaceholder: true,
+    categories: ["Graduations"],
+    bookingService: "Graduation Photography",
+    whatsappMessage:
+      "Hello Beki Pictures, I would like to inquire about Graduation Photography.",
+    seoTitle: "Graduation Photography",
+    seoDescription:
+      "Celebrate academic milestones with Graduation Photography by Beki Pictures in Adama, Ethiopia.",
+  },
+  {
+    slug: "events",
+    number: "03",
+    title: "Event Photography",
+    shortDescription:
+      "Birthdays, baby showers, anniversaries, and family gatherings captured as they unfold.",
+    introDescription:
+      "Every celebration has its own rhythm—laughter, warm lighting, and the people who gathered to mark the occasion. We document events unobtrusively and completely.",
+    coverImage: "/placeholders/service-events.jpg",
+    coverAlt: "Layout placeholder cover for Event Photography collection",
+    isPlaceholder: true,
+    categories: ["Celebrations", "Baby Showers"],
+    bookingService: "Events & Celebrations",
+    whatsappMessage:
+      "Hello Beki Pictures, I would like to inquire about Event Photography.",
+    seoTitle: "Event Photography",
+    seoDescription:
+      "Event photography for birthdays, baby showers, anniversaries, and celebrations in Adama, Ethiopia by Beki Pictures.",
+  },
+  {
+    slug: "portraits",
+    number: "04",
+    title: "Portrait Photography",
+    shortDescription:
+      "Personal, studio, and creative portraits shaped by natural light and thoughtful direction.",
+    introDescription:
+      "Inside our studio at German City Mall or on location, our portrait sessions are calm, personal, and tailored to bring out confidence and individuality.",
+    coverImage: "/placeholders/service-portrait.jpg",
+    coverAlt: "Layout placeholder cover for Portrait Photography collection",
+    isPlaceholder: true,
+    categories: ["Portraits"],
+    bookingService: "Portrait & Personal Photography",
+    whatsappMessage:
+      "Hello Beki Pictures, I would like to inquire about Portrait Photography.",
+    seoTitle: "Portrait Photography",
+    seoDescription:
+      "Studio and outdoor Portrait Photography in Adama, Ethiopia by Beki Pictures.",
+  },
+  {
+    slug: "cultural",
+    number: "05",
+    title: "Cultural Photography",
+    shortDescription:
+      "Rich traditions, attire, ceremonies, and heritage moments documented with respect and warmth.",
+    introDescription:
+      "Cultural celebrations carry deep meaning across generations. We approach traditional ceremonies and heritage gatherings with care for color, texture, and storytelling.",
+    coverImage: "/placeholders/hero-editorial.jpg",
+    coverAlt: "Layout placeholder cover for Cultural Photography collection",
+    isPlaceholder: true,
+    categories: ["Cultural Events"],
+    bookingService: "Events & Celebrations",
+    whatsappMessage:
+      "Hello Beki Pictures, I would like to inquire about Cultural Photography.",
+    seoTitle: "Cultural Photography",
+    seoDescription:
+      "Cultural event and heritage photography in Adama, Ethiopia by Beki Pictures.",
+  },
+  {
+    slug: "films",
+    number: "06",
+    title: "Films & Videography",
+    shortDescription:
+      "Cinematic highlight reels, wedding films, and event videography crafted to move.",
+    introDescription:
+      "Through motion, ambient sound, and deliberate pacing, our films bring your most meaningful occasions back to life.",
+    coverImage: "/placeholders/service-film.jpg",
+    coverAlt: "Layout placeholder cover for Films & Videography collection",
+    isPlaceholder: true,
+    categories: [],
+    isFilmCollection: true,
+    bookingService: "Video Production",
+    whatsappMessage:
+      "Hello Beki Pictures, I would like to inquire about Films & Videography.",
+    seoTitle: "Films & Videography",
+    seoDescription:
+      "Cinematic wedding films, graduation reels, and event videography by Beki Pictures in Adama, Ethiopia.",
+  },
+];
+
+export function getCollectionBySlug(
+  slug: string
+): PortfolioCollection | undefined {
+  return PORTFOLIO_COLLECTIONS.find((c) => c.slug === slug);
+}
+
+export function getCollectionItems(collection: PortfolioCollection): {
+  items: PortfolioItem[];
+  hasOfficialAssets: boolean;
+} {
+  const officialMatches = OFFICIAL_PORTFOLIO_ITEMS.filter((item) =>
+    collection.categories.includes(item.category)
+  );
+  if (officialMatches.length > 0) {
+    return { items: officialMatches, hasOfficialAssets: true };
+  }
+
+  const placeholderMatches = LAYOUT_PLACEHOLDER_ITEMS.filter((item) =>
+    collection.categories.includes(item.category)
+  );
+  return { items: placeholderMatches, hasOfficialAssets: false };
+}
+
+export function getOtherCollections(
+  currentSlug: PortfolioCollectionSlug
+): PortfolioCollection[] {
+  return PORTFOLIO_COLLECTIONS.filter((c) => c.slug !== currentSlug);
+}
