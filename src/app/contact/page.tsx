@@ -28,58 +28,38 @@ export default async function ContactPage({
 
   return (
     <>
-      {/* Editorial Header */}
-      <section className="bg-[#F7F4EF] pt-36 pb-16 sm:pt-44 sm:pb-20 border-b border-[#292929]/10">
+      {/* Compact, Uncrowded Editorial Header */}
+      <section className="bg-[#F7F4EF] pt-28 pb-8 sm:pt-32 sm:pb-10 border-b border-[#292929]/10">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
-            <div className="lg:col-span-8">
-              <p className="font-sans text-[11px] font-medium uppercase tracking-[0.24em] text-[#A47C55] mb-5">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+            <div>
+              <p className="font-sans text-[11px] font-medium uppercase tracking-[0.24em] text-[#A47C55] mb-2.5">
                 CONTACT &amp; BOOKING
               </p>
-              <h1 className="font-serif font-light text-5xl sm:text-6xl lg:text-[4.5rem] leading-[1.05] text-[#211C19]">
-                Let&apos;s capture your
-                <br />
-                <span className="italic text-[#A47C55]">next story.</span>
+              <h1 className="font-serif font-light text-4xl sm:text-5xl text-[#211C19] leading-[1.08]">
+                Book your{" "}
+                <span className="italic text-[#A47C55]">session.</span>
               </h1>
-              <p className="font-sans text-base text-[#77716B] max-w-xl mt-6 leading-relaxed">
-                Whether you are planning a studio portrait, graduation
-                milestone, wedding celebration, or film project in Adama,
-                getting in touch takes less than a minute.
-              </p>
             </div>
 
-            <div className="lg:col-span-4 lg:border-l lg:border-[#292929]/12 lg:pl-8 space-y-3">
-              <p className="font-sans text-[10px] uppercase tracking-[0.22em] text-[#A47C55]">
-                FASTEST RESPONSE
-              </p>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center justify-between bg-[#211C19] text-[#F7F4EF] px-5 py-4 hover:bg-[#A47C55] transition-colors"
-              >
-                <span className="inline-flex items-center gap-2.5 font-sans text-xs uppercase tracking-[0.18em]">
-                  <MessageCircle className="w-4 h-4 text-[#A47C55] group-hover:text-white transition-colors" />
-                  <span>Chat on WhatsApp</span>
-                </span>
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
-              <p className="font-sans text-xs text-[#77716B]">
-                Or call directly:{" "}
-                <a
-                  href={formatPhoneHref(SITE_CONFIG.phone)}
-                  className="text-[#211C19] hover:text-[#A47C55] transition-colors font-medium"
-                >
-                  {SITE_CONFIG.phone}
-                </a>
-              </p>
-            </div>
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-2.5 bg-[#211C19] text-[#F7F4EF] px-5 py-3.5 hover:bg-[#A47C55] transition-colors self-start sm:self-end"
+            >
+              <MessageCircle className="w-4 h-4 text-[#A47C55] group-hover:text-white transition-colors" />
+              <span className="font-sans text-xs uppercase tracking-[0.18em]">
+                Chat on WhatsApp
+              </span>
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
           </div>
         </div>
       </section>
 
       {/* Main Booking & Studio Details Grid */}
-      <section className="bg-[#F7F4EF] py-20 sm:py-28">
+      <section className="bg-[#F7F4EF] py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             {/* Left Column — Inquiry Form */}
