@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
+import { MapPin, MessageCircle, Phone } from "lucide-react";
 import { SITE_CONFIG, APPROACH_PRINCIPLES } from "@/data/site";
-import { SectionHeading } from "@/components/shared/SectionHeading";
 import { ImageReveal } from "@/components/shared/ImageReveal";
 import { Button } from "@/components/shared/Button";
 import { BookingCTA } from "@/components/home/BookingCTA";
-import { formatPhoneHref } from "@/lib/utils";
+import { formatPhoneHref, getWhatsAppUrl } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "About",
@@ -14,183 +14,146 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
+  const whatsappUrl = getWhatsAppUrl(
+    SITE_CONFIG.phone,
+    SITE_CONFIG.defaultWhatsAppMessage
+  );
+
   return (
     <>
-      {/* Editorial Hero */}
-      <section className="bg-[#F7F4EF] pt-36 pb-20 sm:pt-44 sm:pb-28 border-b border-[#292929]/10">
+      {/* Clean Side-by-Side About Hero */}
+      <section className="bg-[#F7F4EF] pt-32 pb-16 sm:pt-36 sm:pb-24 border-b border-[#292929]/10">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <div className="max-w-4xl">
-            <p className="font-sans text-[11px] font-medium uppercase tracking-[0.24em] text-[#A47C55] mb-5">
-              ABOUT {SITE_CONFIG.wordmark}
-            </p>
-            <h1 className="font-serif font-light text-5xl sm:text-6xl lg:text-[4.5rem] leading-[1.06] text-[#211C19]">
-              Behind every photograph
-              <br />
-              <span className="italic text-[#A47C55]">
-                is a story worth telling.
-              </span>
-            </h1>
-            <p className="font-serif italic text-2xl text-[#77716B] mt-6">
-              {SITE_CONFIG.tagline}
-            </p>
-          </div>
-
-          <div className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            <div className="lg:col-span-7">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            {/* Owner Portrait */}
+            <div className="lg:col-span-5">
               <ImageReveal
-                src="/placeholders/intro-studio.jpg"
-                alt="Editorial layout placeholder — studio camera and lens preparation"
-                isPlaceholder
-                containerClassName="aspect-[16/10]"
-                sizes="(max-width: 1024px) 100vw, 60vw"
+                src="/about/owner.jpg"
+                alt="Beki Pictures studio owner"
+                isPlaceholder={false}
+                containerClassName="aspect-square max-w-md mx-auto lg:max-w-none"
+                sizes="(max-width: 1024px) 100vw, 42vw"
                 priority
               />
             </div>
-            <div className="lg:col-span-5 space-y-5 font-sans text-base text-[#292929]/85 leading-relaxed">
-              <p>
-                Beki Pictures is a professional photography and videography
-                studio based in Adama, Ethiopia. We work with individuals,
-                graduates, couples, and families to document life&apos;s most
-                meaningful occasions with warmth, clarity, and artistic care.
+
+            {/* Simple, Clear Story */}
+            <div className="lg:col-span-7 space-y-6">
+              <p className="font-sans text-[11px] font-medium uppercase tracking-[0.24em] text-[#A47C55]">
+                ABOUT {SITE_CONFIG.wordmark}
               </p>
-              <p>
-                Whether inside our studio at German City Mall or on location at
-                a celebration, our focus remains constant: to create timeless
-                photographs and films that let you revisit not just how a
-                moment looked, but how it felt.
+              <h1 className="font-serif font-light text-4xl sm:text-5xl lg:text-[3.75rem] leading-[1.08] text-[#211C19]">
+                Behind every photograph{" "}
+                <span className="italic text-[#A47C55]">
+                  is a story worth telling.
+                </span>
+              </h1>
+              <p className="font-serif italic text-xl text-[#77716B]">
+                {SITE_CONFIG.tagline}
               </p>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      {/* Brand Philosophy & Creative Approach */}
-      <section className="bg-[#E8DFD3]/40 py-24 sm:py-32 border-b border-[#292929]/10">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-            <div className="lg:col-span-5 space-y-6">
-              <SectionHeading
-                label="BRAND PHILOSOPHY"
-                title={
-                  <>
-                    Quietly observant.
-                    <br />
-                    <span className="italic text-[#A47C55]">
-                      Intentionally composed.
-                    </span>
-                  </>
-                }
-              />
-              <p className="font-sans text-sm text-[#77716B] leading-relaxed">
-                Great photography balances technical precision with human
-                connection. We guide our clients comfortably through every
-                session while staying attentive to candid, unscripted moments.
-              </p>
-            </div>
-
-            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-10">
-              {APPROACH_PRINCIPLES.map((item) => (
-                <div
-                  key={item.number}
-                  className="border-t border-[#292929]/15 pt-5"
-                >
-                  <span className="font-sans text-[11px] tracking-[0.2em] text-[#A47C55]">
-                    {item.number}
-                  </span>
-                  <h2 className="font-serif text-2xl text-[#211C19] mt-2">
-                    {item.title}
-                  </h2>
-                  <p className="font-sans text-sm text-[#77716B] mt-2 leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Capabilities & Studio Details */}
-      <section className="bg-[#F7F4EF] py-24 sm:py-32 border-b border-[#292929]/10">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            <div className="lg:col-span-6 space-y-8">
-              <SectionHeading
-                label="STUDIO CAPABILITIES"
-                title={
-                  <>
-                    Photography, film,
-                    <br />
-                    <span className="italic text-[#A47C55]">
-                      and archival craft.
-                    </span>
-                  </>
-                }
-              />
-
-              <div className="space-y-4 font-sans text-sm sm:text-base text-[#292929]/85 leading-relaxed">
+              <div className="space-y-4 font-sans text-base text-[#292929]/85 leading-relaxed max-w-xl">
                 <p>
-                  Our studio brings together still photography, cinematic video
-                  production, careful post-production color work, and
-                  professional photo printing under one roof in Adama.
+                  Beki Pictures is a photography and videography studio based in
+                  Adama, Ethiopia. We capture weddings, graduations, birthdays,
+                  cultural events, and portraits with warmth and care.
                 </p>
-                <div className="p-5 bg-[#E8DFD3]/50 border-l-2 border-[#A47C55] text-sm text-[#77716B]">
-                  <p className="font-sans text-[11px] uppercase tracking-[0.18em] text-[#211C19] mb-1.5">
-                    Studio Story Placeholder
-                  </p>
-                  <p>
-                    [Editable studio note: Add verified founder biography,
-                    studio founding story, and team introduction here when ready
-                    for publication.]
-                  </p>
-                </div>
+                <p>
+                  Whether in our studio at German City Mall or on location, our
+                  goal is simple: to create natural, timeless memories you will
+                  love revisiting for years.
+                </p>
               </div>
 
-              <div className="pt-4 border-t border-[#292929]/12 grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div>
-                  <p className="font-sans text-[11px] uppercase tracking-[0.2em] text-[#A47C55] mb-2">
-                    Visit the Studio
-                  </p>
-                  <p className="font-sans text-sm text-[#292929] leading-relaxed">
-                    {SITE_CONFIG.locationFull}
-                  </p>
-                </div>
-                <div>
-                  <p className="font-sans text-[11px] uppercase tracking-[0.2em] text-[#A47C55] mb-2">
-                    Direct Contact
-                  </p>
-                  <a
-                    href={formatPhoneHref(SITE_CONFIG.phone)}
-                    className="font-sans text-sm text-[#292929] hover:text-[#A47C55] transition-colors block"
-                  >
-                    {SITE_CONFIG.phone}
-                  </a>
-                  <a
-                    href={SITE_CONFIG.socials.instagram}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-sans text-xs text-[#77716B] hover:text-[#A47C55] transition-colors mt-1 inline-block"
-                  >
-                    Instagram: {SITE_CONFIG.instagramHandle}
-                  </a>
-                </div>
-              </div>
-
-              <div className="pt-2">
-                <Button href="/contact" variant="dark" showArrow>
-                  BOOK A STUDIO CONSULTATION
+              <div className="pt-2 flex flex-wrap items-center gap-4">
+                <Button href="/portfolio" variant="dark" showArrow>
+                  EXPLORE OUR WORK
+                </Button>
+                <Button href="/contact" variant="outline">
+                  BOOK A SESSION
                 </Button>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
 
-            <div className="lg:col-span-6">
-              <ImageReveal
-                src="/placeholders/service-portrait.jpg"
-                alt="Editorial layout placeholder — portrait lighting at Beki Pictures"
-                isPlaceholder
-                containerClassName="aspect-[4/5]"
-                sizes="(max-width: 1024px) 100vw, 48vw"
-              />
+      {/* Our Approach — Clean 4-Column Row */}
+      <section className="bg-[#E8DFD3]/40 py-20 sm:py-24 border-b border-[#292929]/10">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+          <div className="max-w-xl mb-12">
+            <p className="font-sans text-[11px] font-medium uppercase tracking-[0.24em] text-[#A47C55] mb-3">
+              OUR APPROACH
+            </p>
+            <h2 className="font-serif font-light text-3xl sm:text-4xl text-[#211C19] leading-[1.12]">
+              Simple, thoughtful,{" "}
+              <span className="italic text-[#A47C55]">and personal.</span>
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {APPROACH_PRINCIPLES.map((item) => (
+              <div
+                key={item.number}
+                className="border-t border-[#292929]/15 pt-5 space-y-2"
+              >
+                <span className="font-sans text-[11px] tracking-[0.2em] text-[#A47C55]">
+                  {item.number}
+                </span>
+                <h3 className="font-serif text-2xl text-[#211C19] font-normal">
+                  {item.title}
+                </h3>
+                <p className="font-sans text-sm text-[#77716B] leading-relaxed">
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Visit the Studio — Compact Espresso Card */}
+      <section className="bg-[#F7F4EF] py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+          <div className="bg-[#211C19] text-[#F7F4EF] p-8 sm:p-12 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-7 space-y-4">
+              <p className="font-sans text-[11px] uppercase tracking-[0.24em] text-[#A47C55]">
+                VISIT THE STUDIO
+              </p>
+              <h2 className="font-serif font-light text-3xl sm:text-4xl text-white">
+                Located in the heart of Adama
+              </h2>
+              <div className="pt-2 space-y-3 font-sans text-sm text-[#E8DFD3]/85">
+                <p className="flex items-start gap-3">
+                  <MapPin className="w-4 h-4 text-[#A47C55] mt-0.5 shrink-0" />
+                  <span>{SITE_CONFIG.locationFull}</span>
+                </p>
+                <a
+                  href={formatPhoneHref(SITE_CONFIG.phone)}
+                  className="inline-flex items-center gap-3 hover:text-[#A47C55] transition-colors"
+                >
+                  <Phone className="w-4 h-4 text-[#A47C55] shrink-0" />
+                  <span>{SITE_CONFIG.phone}</span>
+                </a>
+                <p className="text-xs text-[#E8DFD3]/65 pt-1">
+                  Instagram: {SITE_CONFIG.instagramHandle}
+                </p>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3">
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2.5 bg-[#A47C55] text-white font-sans text-xs font-medium uppercase tracking-[0.18em] px-6 py-4 hover:bg-[#8C6743] transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>Chat on WhatsApp</span>
+              </a>
+              <Button href="/contact" variant="outline-light" size="lg">
+                Send an Inquiry
+              </Button>
             </div>
           </div>
         </div>
