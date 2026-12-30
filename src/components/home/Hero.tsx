@@ -98,8 +98,8 @@ export function Hero() {
 
       {/* Subtle Scroll Indicator */}
       <motion.a
-        href="#introduction"
-        aria-label="Scroll to brand introduction"
+        href="#services"
+        aria-label="Scroll to services"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1, duration: 0.8 }}
