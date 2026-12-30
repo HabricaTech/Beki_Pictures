@@ -37,9 +37,9 @@ export const SITE_CONFIG = {
       "We capture life's beautiful moments through photography and cinematic storytelling, turning meaningful occasions into memories that last.",
     primaryCta: { label: "EXPLORE OUR WORK", href: "/portfolio" },
     secondaryCta: { label: "BOOK A SESSION", href: "/contact" },
-    image: "/placeholders/hero-editorial.jpg",
+    image: "/placeholders/hero-home-v3.jpg",
     imageAlt:
-      "Editorial layout placeholder — golden hour couple portrait representing Beki Pictures storytelling",
+      "Beki Pictures hero preview — warm golden light through sheer ivory linen curtains with dried botanicals",
     isPlaceholder: true,
   },
   introduction: {
