@@ -937,9 +937,9 @@ export const PORTFOLIO_COLLECTIONS: PortfolioCollection[] = [
     coverImage: "/portfolio/birthdays/birthday-01.webp",
     coverAlt: "Birthday Photography by Beki Pictures",
     isPlaceholder: false,
-    heroImage: "/placeholders/hero-events.jpg",
+    heroImage: "/placeholders/hero-birthdays.jpg",
     heroAlt:
-      "AI-generated still-life hero preview of a warm candlelit celebration table",
+      "AI-generated still-life hero preview of an elegant birthday cake with glowing golden candles",
     heroIsPlaceholder: true,
     categories: ["Birthdays"],
     bookingService: "Events & Celebrations",

@@ -2,26 +2,25 @@ import type { ServiceItem } from "@/types";
 
 export const SERVICES: ServiceItem[] = [
   {
-    id: "portrait-photography",
+    id: "birthday-photography",
     number: "01",
-    slug: "portrait-personal-photography",
-    title: "Portrait & Personal Photography",
-    shortTitle: "Portrait Photography",
+    slug: "birthday-photography",
+    title: "Birthday Photography",
+    shortTitle: "Birthday Photography",
     description:
-      "Beautifully composed portraits that express personality, confidence, and individuality.",
+      "Joyful birthday portraits, milestone celebrations, and candid moments with family and friends.",
     longDescription:
-      "Whether in our Adama studio at German City Mall or on location, our portrait sessions are designed to feel natural and unhurried—capturing genuine expression, poise, and character.",
+      "From milestone birthdays to intimate gatherings, we capture the energy, details, and laughter that make every birthday unforgettable.",
     examples: [
-      "Individual portraits",
-      "Family portraits",
-      "Couple photography",
-      "Studio photoshoots",
-      "Creative portraits",
+      "Birthday portraits",
+      "Milestone celebrations",
+      "Cake cutting & details",
+      "Family & friend moments",
+      "Studio birthday shoots",
     ],
-    image: "/placeholders/service-portrait.jpg",
-    imageAlt:
-      "Editorial layout placeholder — studio portrait in warm natural tones",
-    isPlaceholder: true,
+    image: "/portfolio/birthdays/birthday-01.webp",
+    imageAlt: "Birthday Photography by Beki Pictures",
+    isPlaceholder: false,
     aspectRatio: "portrait",
   },
   {
@@ -90,27 +89,26 @@ export const SERVICES: ServiceItem[] = [
     aspectRatio: "landscape",
   },
   {
-    id: "video-production",
+    id: "cultural-photography",
     number: "05",
-    slug: "video-production",
-    title: "Video Production",
-    shortTitle: "Video Production",
+    slug: "cultural-photography",
+    title: "Cultural Photography",
+    shortTitle: "Cultural Photography",
     description:
-      "Bringing meaningful moments to life through creative filming and professional editing.",
+      "Rich traditions, attire, ceremonies, and heritage moments documented with respect and warmth.",
     longDescription:
-      "Motion, sound, and pacing allow you to step back into a moment as it unfolded. We produce event films, highlight reels, and promotional videos crafted with cinematic care.",
+      "Cultural celebrations carry deep meaning across generations. We approach traditional ceremonies and heritage gatherings with care for color, texture, and storytelling.",
     examples: [
-      "Video shooting",
-      "Event videography",
-      "Cinematic films",
-      "Video editing",
-      "Promotional video production",
+      "Traditional attire",
+      "Cultural ceremonies",
+      "Heritage portraits",
+      "Family traditions",
+      "Festival coverage",
     ],
-    image: "/placeholders/service-film.jpg",
-    imageAlt:
-      "Editorial layout placeholder — cinema camera filming an outdoor celebration at dusk",
-    isPlaceholder: true,
-    aspectRatio: "wide",
+    image: "/portfolio/cultural/cultural-01.webp",
+    imageAlt: "Cultural Photography by Beki Pictures",
+    isPlaceholder: false,
+    aspectRatio: "portrait",
   },
   {
     id: "photo-editing-printing",

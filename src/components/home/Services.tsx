@@ -8,11 +8,11 @@ import { SERVICES } from "@/data/services";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 
 const SERVICE_DETAIL_HREFS: Record<string, string> = {
-  "portrait-photography": "/portfolio/portraits",
+  "birthday-photography": "/portfolio/birthdays",
   "graduation-photography": "/portfolio/graduations",
   "wedding-engagement": "/portfolio/weddings",
   "events-celebrations": "/portfolio/events",
-  "video-production": "/portfolio/films",
+  "cultural-photography": "/portfolio/cultural",
   "photo-editing-printing": "/services#photo-editing-printing",
 };
 
