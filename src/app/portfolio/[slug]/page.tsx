@@ -61,8 +61,8 @@ export default async function PortfolioCollectionPage({
 
   return (
     <>
-      {/* Full-Bleed Category Hero with Text Overlay */}
-      <section className="relative min-h-[52vh] sm:min-h-[60vh] flex items-end pt-32 pb-14 sm:pt-40 sm:pb-16 overflow-hidden bg-[#211C19]">
+      {/* Full-Screen Category Hero with Text Overlay */}
+      <section className="relative min-h-[92vh] lg:min-h-screen flex items-end pt-32 pb-16 sm:pt-40 sm:pb-24 overflow-hidden bg-[#211C19]">
         <Image
           src={collection.heroImage ?? collection.coverImage}
           alt={collection.heroAlt ?? collection.coverAlt}
