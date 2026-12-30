@@ -40,10 +40,9 @@ export const SERVICES: ServiceItem[] = [
       "Graduation celebrations",
       "Creative graduation sessions",
     ],
-    image: "/placeholders/cover-graduation.jpg",
-    imageAlt:
-      "Editorial layout placeholder — dignified graduation portrait in golden light",
-    isPlaceholder: true,
+    image: "/portfolio/graduations/graduation-01.webp",
+    imageAlt: "Graduation Photography by Beki Pictures",
+    isPlaceholder: false,
     aspectRatio: "portrait",
   },
   {
@@ -62,7 +61,7 @@ export const SERVICES: ServiceItem[] = [
       "Couple photography",
       "Wedding event coverage",
     ],
-    image: "/portfolio/weddings/wedding-01.jpg",
+    image: "/portfolio/weddings/wedding-01.webp",
     imageAlt: "Wedding & Engagement photography by Beki Pictures",
     isPlaceholder: false,
     aspectRatio: "portrait",
@@ -85,10 +84,9 @@ export const SERVICES: ServiceItem[] = [
       "Family events",
       "Other special occasions",
     ],
-    image: "/placeholders/service-events.jpg",
-    imageAlt:
-      "Editorial layout placeholder — warm candlelit celebration gathering",
-    isPlaceholder: true,
+    image: "/portfolio/events/event-01.webp",
+    imageAlt: "Events & Celebrations photography by Beki Pictures",
+    isPlaceholder: false,
     aspectRatio: "landscape",
   },
   {

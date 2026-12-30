@@ -14,6 +14,8 @@ interface GalleryProps {
   items: PortfolioItem[];
   showFilters?: boolean;
   featuredOnly?: boolean;
+  /** When true, renders images at their natural aspect ratio without cropping */
+  preserveAspect?: boolean;
 }
 
 const ASPECT_CLASSES: Record<PortfolioItem["aspect"], string> = {
@@ -27,6 +29,7 @@ export function Gallery({
   items,
   showFilters = true,
   featuredOnly = false,
+  preserveAspect = false,
 }: GalleryProps) {
   const [activeCategory, setActiveCategory] =
     useState<PortfolioCategory>("All");
@@ -82,6 +85,58 @@ export function Gallery({
           <p className="font-sans text-sm text-[#77716B] mt-2">
             Select another category to explore more stories.
           </p>
+        </div>
+      ) : preserveAspect ? (
+        <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 lg:gap-8 space-y-6 lg:space-y-8">
+          {filteredItems.map((item, idx) => (
+            <motion.article
+              key={item.id}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              className="group relative flex flex-col break-inside-avoid"
+            >
+              <button
+                type="button"
+                onClick={() => setLightboxIndex(idx)}
+                aria-label={`View ${item.title} in full screen`}
+                className="relative w-full overflow-hidden bg-[#E8DFD3] text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A47C55]"
+              >
+                <Image
+                  src={item.image}
+                  alt={item.alt}
+                  width={item.width ?? 1080}
+                  height={item.height ?? 1350}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="w-full h-auto block"
+                />
+                <div className="absolute inset-0 bg-[#211C19]/0 group-hover:bg-[#211C19]/20 transition-colors duration-500" />
+                <div className="absolute top-4 right-4 w-9 h-9 bg-[#F7F4EF]/90 text-[#211C19] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <Expand className="w-4 h-4" />
+                </div>
+                {item.isPlaceholder && (
+                  <span className="pointer-events-none absolute bottom-3 left-3 bg-[#211C19]/80 px-2.5 py-1 text-[10px] font-sans uppercase tracking-[0.16em] text-[#F7F4EF]">
+                    Layout Placeholder
+                  </span>
+                )}
+              </button>
+
+              <div className="pt-3 flex items-baseline justify-between gap-4">
+                <div>
+                  <h3 className="font-serif text-xl text-[#211C19] font-normal">
+                    {item.title}
+                  </h3>
+                  <p className="font-sans text-xs text-[#77716B] mt-0.5">
+                    {item.caption}
+                  </p>
+                </div>
+                <span className="shrink-0 font-sans text-[10px] uppercase tracking-[0.2em] text-[#A47C55]">
+                  {item.category}
+                </span>
+              </div>
+            </motion.article>
+          ))}
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">

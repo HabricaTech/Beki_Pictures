@@ -4,6 +4,7 @@ export type PortfolioCategory =
   | "Graduations"
   | "Portraits"
   | "Baby Showers"
+  | "Birthdays"
   | "Celebrations"
   | "Cultural Events";
 
@@ -13,6 +14,7 @@ export type PortfolioCollectionSlug =
   | "events"
   | "portraits"
   | "cultural"
+  | "birthdays"
   | "films";
 
 export interface PortfolioCollection {
@@ -63,6 +65,8 @@ export interface PortfolioItem {
   location: string;
   image: string;
   alt: string;
+  width?: number;
+  height?: number;
   aspect: "portrait" | "landscape" | "tall" | "square";
   featured?: boolean;
   /**

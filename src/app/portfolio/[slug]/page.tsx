@@ -83,32 +83,18 @@ export default async function PortfolioCollectionPage({
         <div className="relative z-10 mx-auto max-w-7xl w-full px-6 lg:px-10">
           <Link
             href="/portfolio"
-            className="inline-flex items-center gap-2 font-sans text-[11px] uppercase tracking-[0.2em] text-[#E8DFD3]/85 hover:text-[#A47C55] transition-colors mb-5"
+            className="inline-flex items-center gap-2 font-sans text-[11px] uppercase tracking-[0.2em] text-[#E8DFD3]/80 hover:text-[#A47C55] transition-colors mb-4"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>All Portfolio Collections</span>
+            <span>All Collections</span>
           </Link>
 
-          <p className="font-sans text-[11px] font-medium uppercase tracking-[0.24em] text-[#A47C55] mb-3">
-            COLLECTION {collection.number}
-          </p>
-          <h1 className="font-serif font-light text-4xl sm:text-5xl lg:text-[4.25rem] leading-[1.06] text-white max-w-3xl">
+          <h1 className="font-serif font-light text-5xl sm:text-6xl lg:text-[4.75rem] leading-[1.04] text-white max-w-3xl">
             {collection.title}
           </h1>
-          <p className="font-sans text-sm sm:text-base text-[#E8DFD3]/85 max-w-2xl mt-4 leading-relaxed">
-            {collection.introDescription}
+          <p className="font-sans text-sm sm:text-base text-[#E8DFD3]/85 max-w-lg mt-3 leading-relaxed">
+            {collection.shortDescription}
           </p>
-
-          {!hasOfficialAssets && (
-            <div className="mt-6 border-l-2 border-[#A47C55] bg-[#211C19]/70 backdrop-blur-xs px-5 py-3 font-sans text-xs text-[#E8DFD3]/90 max-w-xl">
-              <strong className="font-medium uppercase tracking-[0.14em] text-[#A47C55] block mb-1">
-                Collection Preview State
-              </strong>
-              Official {collection.title.toLowerCase()} assets from Beki
-              Pictures are being prepared for this gallery. The frames below are
-              clearly labeled layout previews.
-            </div>
-          )}
         </div>
       </section>
 
@@ -172,11 +158,38 @@ export default async function PortfolioCollectionPage({
             </aside>
 
             {/* Main Category Collection */}
-            <div className="lg:col-span-9">
+            <div className="lg:col-span-9 space-y-8">
+              {!hasOfficialAssets && (
+                <div
+                  className={
+                    isFilms
+                      ? "border-l-2 border-[#A47C55] bg-white/5 px-5 py-3 font-sans text-xs text-[#E8DFD3]/85 max-w-2xl"
+                      : "border-l-2 border-[#A47C55] bg-[#E8DFD3]/55 px-5 py-3 font-sans text-xs text-[#292929]/85 max-w-2xl"
+                  }
+                >
+                  <strong className="font-medium uppercase tracking-[0.14em] text-[#A47C55] mr-2">
+                    Preview State:
+                  </strong>
+                  Official {collection.title.toLowerCase()} assets from Beki
+                  Pictures are being prepared. Frames below are labeled layout
+                  previews.
+                </div>
+              )}
+
               {isFilms ? (
                 <FilmCollectionView films={FILM_ITEMS} />
               ) : (
-                <Gallery items={photoData.items} showFilters={false} />
+                <Gallery
+                  items={photoData.items}
+                  showFilters={false}
+                  preserveAspect={
+                    collection.slug === "graduations" ||
+                    collection.slug === "weddings" ||
+                    collection.slug === "cultural" ||
+                    collection.slug === "birthdays" ||
+                    collection.slug === "events"
+                  }
+                />
               )}
             </div>
           </div>
