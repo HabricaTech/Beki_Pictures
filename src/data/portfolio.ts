@@ -845,9 +845,9 @@ export const PORTFOLIO_COLLECTIONS: PortfolioCollection[] = [
     coverImage: "/portfolio/graduations/graduation-01.webp",
     coverAlt: "Graduation Photography by Beki Pictures",
     isPlaceholder: false,
-    heroImage: "/placeholders/hero-graduations.jpg",
+    heroImage: "/placeholders/hero-graduations-bright.jpg",
     heroAlt:
-      "AI-generated widescreen editorial hero preview for Graduation Photography",
+      "Bright still-life hero preview of a graduation cap, rolled diploma, and white flowers on sunlit stone",
     heroIsPlaceholder: true,
     categories: ["Graduations"],
     bookingService: "Graduation Photography",
