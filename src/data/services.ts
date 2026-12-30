@@ -40,7 +40,7 @@ export const SERVICES: ServiceItem[] = [
       "Graduation celebrations",
       "Creative graduation sessions",
     ],
-    image: "/placeholders/service-graduation.jpg",
+    image: "/placeholders/cover-graduation.jpg",
     imageAlt:
       "Editorial layout placeholder — dignified graduation portrait in golden light",
     isPlaceholder: true,
@@ -62,10 +62,9 @@ export const SERVICES: ServiceItem[] = [
       "Couple photography",
       "Wedding event coverage",
     ],
-    image: "/placeholders/service-wedding.jpg",
-    imageAlt:
-      "Editorial layout placeholder — intimate golden hour wedding portrait",
-    isPlaceholder: true,
+    image: "/portfolio/weddings/wedding-01.jpg",
+    imageAlt: "Wedding & Engagement photography by Beki Pictures",
+    isPlaceholder: false,
     aspectRatio: "portrait",
   },
   {

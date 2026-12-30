@@ -24,6 +24,10 @@ export interface PortfolioCollection {
   coverImage: string;
   coverAlt: string;
   isPlaceholder: boolean;
+  /** Dedicated widescreen hero banner for /portfolio/[slug] */
+  heroImage?: string;
+  heroAlt?: string;
+  heroIsPlaceholder?: boolean;
   /** PortfolioItem categories included in this collection (for photo collections) */
   categories: Array<Exclude<PortfolioCategory, "All">>;
   /** True for the Films & Videography collection */

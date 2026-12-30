@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import {
-  OFFICIAL_PORTFOLIO_ITEMS,
   PORTFOLIO_COLLECTIONS,
 } from "@/data/portfolio";
 import { CategoryGrid } from "@/components/portfolio/CategoryGrid";
@@ -14,7 +13,9 @@ export const metadata: Metadata = {
 };
 
 export default function PortfolioPage() {
-  const isPreviewMode = OFFICIAL_PORTFOLIO_ITEMS.length === 0;
+  const hasAnyPreviewCovers = PORTFOLIO_COLLECTIONS.some(
+    (c) => c.isPlaceholder
+  );
 
   return (
     <>
@@ -34,11 +35,11 @@ export default function PortfolioPage() {
             cultural gatherings in Adama, Ethiopia.
           </p>
 
-          {isPreviewMode && (
+          {hasAnyPreviewCovers && (
             <div className="mt-8 inline-block border-l-2 border-[#A47C55] bg-[#E8DFD3]/50 px-5 py-3 font-sans text-xs text-[#292929]/85">
-              Preview Mode: Collection covers below are temporary layout
-              placeholders until official Beki Pictures photographs are
-              published.
+              Collections marked &ldquo;Preview Cover&rdquo; are temporary
+              layout placeholders until official Beki Pictures photographs for
+              those categories are added.
             </div>
           )}
         </div>

@@ -17,10 +17,130 @@ export const PORTFOLIO_CATEGORIES: PortfolioCategory[] = [
 
 /**
  * Official Beki Pictures portfolio photographs.
- * Add verified Beki Pictures images here (Cloudinary URLs or /public/portfolio/...).
- * When populated, these will appear first without placeholder notices.
+ * Verified images from @beki_pictures.ad.
  */
-export const OFFICIAL_PORTFOLIO_ITEMS: PortfolioItem[] = [];
+export const OFFICIAL_PORTFOLIO_ITEMS: PortfolioItem[] = [
+  {
+    id: "beki-wedding-01",
+    title: "Wedding Portrait I",
+    category: "Weddings",
+    caption: "Wedding & engagement photography by Beki Pictures.",
+    location: "Adama, Ethiopia",
+    image: "/portfolio/weddings/wedding-01.jpg",
+    alt: "Beki Pictures wedding photography",
+    aspect: "square",
+    featured: true,
+    isPlaceholder: false,
+  },
+  {
+    id: "beki-wedding-02",
+    title: "Wedding Portrait II",
+    category: "Weddings",
+    caption: "Wedding & engagement photography by Beki Pictures.",
+    location: "Adama, Ethiopia",
+    image: "/portfolio/weddings/wedding-02.jpg",
+    alt: "Beki Pictures wedding photography",
+    aspect: "square",
+    featured: true,
+    isPlaceholder: false,
+  },
+  {
+    id: "beki-wedding-03",
+    title: "Wedding Celebration III",
+    category: "Weddings",
+    caption: "Wedding & engagement photography by Beki Pictures.",
+    location: "Adama, Ethiopia",
+    image: "/portfolio/weddings/wedding-03.jpg",
+    alt: "Beki Pictures wedding photography",
+    aspect: "square",
+    featured: false,
+    isPlaceholder: false,
+  },
+  {
+    id: "beki-wedding-04",
+    title: "Wedding Celebration IV",
+    category: "Weddings",
+    caption: "Wedding & engagement photography by Beki Pictures.",
+    location: "Adama, Ethiopia",
+    image: "/portfolio/weddings/wedding-04.jpg",
+    alt: "Beki Pictures wedding photography",
+    aspect: "square",
+    featured: false,
+    isPlaceholder: false,
+  },
+  {
+    id: "beki-wedding-05",
+    title: "Wedding Celebration V",
+    category: "Weddings",
+    caption: "Wedding & engagement photography by Beki Pictures.",
+    location: "Adama, Ethiopia",
+    image: "/portfolio/weddings/wedding-05.jpg",
+    alt: "Beki Pictures wedding photography",
+    aspect: "square",
+    featured: false,
+    isPlaceholder: false,
+  },
+  {
+    id: "beki-wedding-06",
+    title: "Wedding Celebration VI",
+    category: "Weddings",
+    caption: "Wedding & engagement photography by Beki Pictures.",
+    location: "Adama, Ethiopia",
+    image: "/portfolio/weddings/wedding-06.jpg",
+    alt: "Beki Pictures wedding photography",
+    aspect: "square",
+    featured: false,
+    isPlaceholder: false,
+  },
+  {
+    id: "beki-wedding-07",
+    title: "Wedding Celebration VII",
+    category: "Weddings",
+    caption: "Wedding & engagement photography by Beki Pictures.",
+    location: "Adama, Ethiopia",
+    image: "/portfolio/weddings/wedding-07.jpg",
+    alt: "Beki Pictures wedding photography",
+    aspect: "square",
+    featured: false,
+    isPlaceholder: false,
+  },
+  {
+    id: "beki-wedding-08",
+    title: "Wedding Celebration VIII",
+    category: "Weddings",
+    caption: "Wedding & engagement photography by Beki Pictures.",
+    location: "Adama, Ethiopia",
+    image: "/portfolio/weddings/wedding-08.jpg",
+    alt: "Beki Pictures wedding photography",
+    aspect: "square",
+    featured: false,
+    isPlaceholder: false,
+  },
+  {
+    id: "beki-wedding-09",
+    title: "Wedding Celebration IX",
+    category: "Weddings",
+    caption: "Wedding & engagement photography by Beki Pictures.",
+    location: "Adama, Ethiopia",
+    image: "/portfolio/weddings/wedding-09.jpg",
+    alt: "Beki Pictures wedding photography",
+    aspect: "square",
+    featured: false,
+    isPlaceholder: false,
+  },
+  {
+    id: "beki-wedding-10",
+    title: "Wedding Story Frame X",
+    category: "Weddings",
+    caption: "Wedding reel frame by Beki Pictures.",
+    location: "Adama, Ethiopia",
+    image: "/portfolio/weddings/wedding-10.jpg",
+    alt: "Beki Pictures wedding reel still",
+    aspect: "tall",
+    featured: false,
+    isPlaceholder: false,
+  },
+];
 
 /**
  * Temporary layout placeholders used strictly for visual composition testing.
@@ -57,7 +177,7 @@ export const LAYOUT_PLACEHOLDER_ITEMS: PortfolioItem[] = [
     category: "Graduations",
     caption: "Layout placeholder — Outdoor graduation portrait framing.",
     location: "Adama, Ethiopia",
-    image: "/placeholders/service-graduation.jpg",
+    image: "/placeholders/cover-graduation.jpg",
     alt: "Layout placeholder image for graduation photography",
     aspect: "portrait",
     featured: true,
@@ -125,10 +245,16 @@ export const LAYOUT_PLACEHOLDER_ITEMS: PortfolioItem[] = [
   },
 ];
 
-export const PORTFOLIO_ITEMS: PortfolioItem[] =
-  OFFICIAL_PORTFOLIO_ITEMS.length > 0
-    ? OFFICIAL_PORTFOLIO_ITEMS
-    : LAYOUT_PLACEHOLDER_ITEMS;
+const officialCategories = new Set(
+  OFFICIAL_PORTFOLIO_ITEMS.map((item) => item.category)
+);
+
+export const PORTFOLIO_ITEMS: PortfolioItem[] = [
+  ...OFFICIAL_PORTFOLIO_ITEMS,
+  ...LAYOUT_PLACEHOLDER_ITEMS.filter(
+    (item) => !officialCategories.has(item.category)
+  ),
+];
 
 /**
  * Six dedicated editorial portfolio collections displayed on /portfolio
@@ -143,9 +269,13 @@ export const PORTFOLIO_COLLECTIONS: PortfolioCollection[] = [
       "Intimate vows, candid joy, and timeless couple portraits preserved with editorial grace.",
     introDescription:
       "From quiet morning preparations to the celebration at dusk, our wedding photography focuses on genuine emotion, human connection, and the details you will want to remember for decades.",
-    coverImage: "/placeholders/service-wedding.jpg",
-    coverAlt: "Layout placeholder cover for Wedding Photography collection",
-    isPlaceholder: true,
+    coverImage: "/portfolio/weddings/wedding-01.jpg",
+    coverAlt: "Wedding Photography by Beki Pictures",
+    isPlaceholder: false,
+    heroImage: "/placeholders/hero-weddings-v2.jpg",
+    heroAlt:
+      "AI-generated still-life hero preview of deep red wedding roses on ivory silk",
+    heroIsPlaceholder: true,
     categories: ["Weddings"],
     bookingService: "Wedding & Engagement",
     whatsappMessage:
@@ -162,9 +292,13 @@ export const PORTFOLIO_COLLECTIONS: PortfolioCollection[] = [
       "Dignified individual and group portraits honoring years of dedication and achievement.",
     introDescription:
       "Graduation is one of life's proudest milestones. We craft confident, celebratory portraits for graduates, families, and friend groups in Adama.",
-    coverImage: "/placeholders/service-graduation.jpg",
+    coverImage: "/placeholders/cover-graduation.jpg",
     coverAlt: "Layout placeholder cover for Graduation Photography collection",
     isPlaceholder: true,
+    heroImage: "/placeholders/hero-graduations.jpg",
+    heroAlt:
+      "AI-generated widescreen editorial hero preview for Graduation Photography",
+    heroIsPlaceholder: true,
     categories: ["Graduations"],
     bookingService: "Graduation Photography",
     whatsappMessage:
@@ -184,6 +318,10 @@ export const PORTFOLIO_COLLECTIONS: PortfolioCollection[] = [
     coverImage: "/placeholders/service-events.jpg",
     coverAlt: "Layout placeholder cover for Event Photography collection",
     isPlaceholder: true,
+    heroImage: "/placeholders/hero-events.jpg",
+    heroAlt:
+      "AI-generated widescreen editorial hero preview for Event Photography",
+    heroIsPlaceholder: true,
     categories: ["Celebrations", "Baby Showers"],
     bookingService: "Events & Celebrations",
     whatsappMessage:
@@ -203,6 +341,10 @@ export const PORTFOLIO_COLLECTIONS: PortfolioCollection[] = [
     coverImage: "/placeholders/service-portrait.jpg",
     coverAlt: "Layout placeholder cover for Portrait Photography collection",
     isPlaceholder: true,
+    heroImage: "/placeholders/hero-portraits-v2.jpg",
+    heroAlt:
+      "AI-generated still-life hero preview of a medium-format camera in warm studio light",
+    heroIsPlaceholder: true,
     categories: ["Portraits"],
     bookingService: "Portrait & Personal Photography",
     whatsappMessage:
@@ -222,6 +364,10 @@ export const PORTFOLIO_COLLECTIONS: PortfolioCollection[] = [
     coverImage: "/placeholders/hero-editorial.jpg",
     coverAlt: "Layout placeholder cover for Cultural Photography collection",
     isPlaceholder: true,
+    heroImage: "/placeholders/hero-cultural.jpg",
+    heroAlt:
+      "AI-generated widescreen editorial hero preview for Cultural Photography",
+    heroIsPlaceholder: true,
     categories: ["Cultural Events"],
     bookingService: "Events & Celebrations",
     whatsappMessage:
@@ -241,6 +387,10 @@ export const PORTFOLIO_COLLECTIONS: PortfolioCollection[] = [
     coverImage: "/placeholders/service-film.jpg",
     coverAlt: "Layout placeholder cover for Films & Videography collection",
     isPlaceholder: true,
+    heroImage: "/placeholders/hero-films.jpg",
+    heroAlt:
+      "AI-generated widescreen editorial hero preview for Films & Videography",
+    heroIsPlaceholder: true,
     categories: [],
     isFilmCollection: true,
     bookingService: "Video Production",

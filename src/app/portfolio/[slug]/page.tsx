@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import {
   getCollectionBySlug,
   getCollectionItems,
-  getOtherCollections,
   PORTFOLIO_COLLECTIONS,
 } from "@/data/portfolio";
 import { FILM_ITEMS, OFFICIAL_FILMS } from "@/data/films";
@@ -59,74 +59,60 @@ export default async function PortfolioCollectionPage({
     ? OFFICIAL_FILMS.length > 0
     : photoData.hasOfficialAssets;
 
-  const otherCollections = getOtherCollections(collection.slug);
-
   return (
     <>
-      {/* Editorial Category Header */}
-      <section
-        className={
-          isFilms
-            ? "bg-[#211C19] text-[#F7F4EF] pt-36 pb-16 sm:pt-44 sm:pb-20 border-b border-white/10"
-            : "bg-[#F7F4EF] text-[#211C19] pt-36 pb-16 sm:pt-44 sm:pb-20 border-b border-[#292929]/10"
-        }
-      >
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+      {/* Full-Bleed Category Hero with Text Overlay */}
+      <section className="relative min-h-[52vh] sm:min-h-[60vh] flex items-end pt-32 pb-14 sm:pt-40 sm:pb-16 overflow-hidden bg-[#211C19]">
+        <Image
+          src={collection.heroImage ?? collection.coverImage}
+          alt={collection.heroAlt ?? collection.coverAlt}
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#211C19]/88 via-[#211C19]/45 to-[#211C19]/15" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#211C19]/75 via-transparent to-[#211C19]/35" />
+
+        {(collection.heroIsPlaceholder ?? collection.isPlaceholder) && (
+          <span className="pointer-events-none absolute top-24 right-6 lg:right-10 z-10 bg-[#211C19]/75 px-3 py-1 text-[10px] font-sans uppercase tracking-[0.18em] text-[#E8DFD3]/90">
+            Hero Preview
+          </span>
+        )}
+
+        <div className="relative z-10 mx-auto max-w-7xl w-full px-6 lg:px-10">
           <Link
             href="/portfolio"
-            className={
-              isFilms
-                ? "inline-flex items-center gap-2 font-sans text-[11px] uppercase tracking-[0.2em] text-[#E8DFD3]/75 hover:text-[#A47C55] transition-colors mb-8"
-                : "inline-flex items-center gap-2 font-sans text-[11px] uppercase tracking-[0.2em] text-[#77716B] hover:text-[#A47C55] transition-colors mb-8"
-            }
+            className="inline-flex items-center gap-2 font-sans text-[11px] uppercase tracking-[0.2em] text-[#E8DFD3]/85 hover:text-[#A47C55] transition-colors mb-5"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>All Portfolio Collections</span>
           </Link>
 
-          <p className="font-sans text-[11px] font-medium uppercase tracking-[0.24em] text-[#A47C55] mb-4">
+          <p className="font-sans text-[11px] font-medium uppercase tracking-[0.24em] text-[#A47C55] mb-3">
             COLLECTION {collection.number}
           </p>
-          <h1
-            className={
-              isFilms
-                ? "font-serif font-light text-5xl sm:text-6xl lg:text-[4.5rem] leading-[1.06] text-white max-w-3xl"
-                : "font-serif font-light text-5xl sm:text-6xl lg:text-[4.5rem] leading-[1.06] text-[#211C19] max-w-3xl"
-            }
-          >
+          <h1 className="font-serif font-light text-4xl sm:text-5xl lg:text-[4.25rem] leading-[1.06] text-white max-w-3xl">
             {collection.title}
           </h1>
-          <p
-            className={
-              isFilms
-                ? "font-sans text-base text-[#E8DFD3]/80 max-w-2xl mt-6 leading-relaxed"
-                : "font-sans text-base text-[#77716B] max-w-2xl mt-6 leading-relaxed"
-            }
-          >
+          <p className="font-sans text-sm sm:text-base text-[#E8DFD3]/85 max-w-2xl mt-4 leading-relaxed">
             {collection.introDescription}
           </p>
 
           {!hasOfficialAssets && (
-            <div
-              className={
-                isFilms
-                  ? "mt-8 border-l-2 border-[#A47C55] bg-white/5 px-5 py-3.5 font-sans text-xs text-[#E8DFD3]/85 max-w-2xl"
-                  : "mt-8 border-l-2 border-[#A47C55] bg-[#E8DFD3]/55 px-5 py-3.5 font-sans text-xs text-[#292929]/85 max-w-2xl"
-              }
-            >
+            <div className="mt-6 border-l-2 border-[#A47C55] bg-[#211C19]/70 backdrop-blur-xs px-5 py-3 font-sans text-xs text-[#E8DFD3]/90 max-w-xl">
               <strong className="font-medium uppercase tracking-[0.14em] text-[#A47C55] block mb-1">
                 Collection Preview State
               </strong>
               Official {collection.title.toLowerCase()} assets from Beki
               Pictures are being prepared for this gallery. The frames below are
-              clearly labeled layout previews demonstrating the editorial
-              presentation.
+              clearly labeled layout previews.
             </div>
           )}
         </div>
       </section>
 
-      {/* Gallery or Film Showcase */}
+      {/* Gallery / Film Showcase with Side Category Switcher */}
       <section
         className={
           isFilms
@@ -135,11 +121,65 @@ export default async function PortfolioCollectionPage({
         }
       >
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          {isFilms ? (
-            <FilmCollectionView films={FILM_ITEMS} />
-          ) : (
-            <Gallery items={photoData.items} showFilters={false} />
-          )}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            {/* Side Category Navigation */}
+            <aside className="lg:col-span-3 lg:sticky lg:top-28">
+              <p className="font-sans text-[11px] uppercase tracking-[0.22em] text-[#A47C55] mb-4">
+                CATEGORIES
+              </p>
+              <nav
+                aria-label="Portfolio Categories"
+                className="flex flex-wrap lg:flex-col gap-2 lg:gap-1"
+              >
+                {PORTFOLIO_COLLECTIONS.map((item) => {
+                  const isActive = item.slug === collection.slug;
+                  return (
+                    <Link
+                      key={item.slug}
+                      href={`/portfolio/${item.slug}`}
+                      aria-current={isActive ? "page" : undefined}
+                      className={
+                        isFilms
+                          ? `group flex items-center justify-between px-3.5 py-2.5 border lg:border-0 lg:border-b lg:border-white/10 transition-colors ${
+                              isActive
+                                ? "border-[#A47C55] text-[#A47C55] bg-white/5 lg:bg-transparent"
+                                : "border-white/15 text-[#E8DFD3]/80 hover:text-[#A47C55]"
+                            }`
+                          : `group flex items-center justify-between px-3.5 py-2.5 border lg:border-0 lg:border-b lg:border-[#292929]/10 transition-colors ${
+                              isActive
+                                ? "border-[#A47C55] text-[#A47C55] bg-[#E8DFD3]/50 lg:bg-transparent"
+                                : "border-[#292929]/15 text-[#292929]/80 hover:text-[#A47C55]"
+                            }`
+                      }
+                    >
+                      <span className="flex items-center gap-3">
+                        <span className="font-sans text-[10px] tracking-[0.18em] text-[#A47C55]">
+                          {item.number}
+                        </span>
+                        <span
+                          className={`font-serif text-lg sm:text-xl ${
+                            isActive ? "italic font-medium" : "font-normal"
+                          }`}
+                        >
+                          {item.title}
+                        </span>
+                      </span>
+                      <ArrowUpRight className="w-3.5 h-3.5 opacity-60 group-hover:opacity-100 transition-opacity hidden lg:block" />
+                    </Link>
+                  );
+                })}
+              </nav>
+            </aside>
+
+            {/* Main Category Collection */}
+            <div className="lg:col-span-9">
+              {isFilms ? (
+                <FilmCollectionView films={FILM_ITEMS} />
+              ) : (
+                <Gallery items={photoData.items} showFilters={false} />
+              )}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -150,34 +190,6 @@ export default async function PortfolioCollectionPage({
         serviceName={collection.bookingService}
         whatsappMessage={collection.whatsappMessage}
       />
-
-      {/* Other Collections Strip */}
-      <section className="bg-[#E8DFD3]/40 py-16 sm:py-20 border-t border-[#292929]/10">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <p className="font-sans text-[11px] uppercase tracking-[0.22em] text-[#A47C55] mb-6">
-            EXPLORE OTHER COLLECTIONS
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {otherCollections.map((other) => (
-              <Link
-                key={other.slug}
-                href={`/portfolio/${other.slug}`}
-                className="group flex items-center justify-between border border-[#292929]/15 bg-[#F7F4EF]/80 px-4 py-4 hover:border-[#A47C55] transition-colors"
-              >
-                <div>
-                  <span className="font-sans text-[10px] tracking-[0.18em] text-[#A47C55] block">
-                    {other.number}
-                  </span>
-                  <span className="font-serif text-lg text-[#211C19] group-hover:text-[#A47C55] transition-colors">
-                    {other.title}
-                  </span>
-                </div>
-                <ArrowUpRight className="w-4 h-4 text-[#77716B] group-hover:text-[#A47C55] transition-colors shrink-0" />
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
     </>
   );
 }
