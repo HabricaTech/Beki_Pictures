@@ -14,7 +14,7 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const isHome = pathname === "/";
-  const useLightText = isHome && !scrolled && !mobileOpen;
+  const useLightText = false;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -44,7 +44,7 @@ export function Navbar() {
           "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
           scrolled || !isHome
             ? "bg-[#F7F4EF]/95 backdrop-blur-md border-b border-[#292929]/10 py-4"
-            : "bg-gradient-to-b from-[#211C19]/65 to-transparent py-6"
+            : "bg-transparent py-6"
         )}
       >
         <div className="mx-auto max-w-7xl px-6 lg:px-10 flex items-center justify-between">
